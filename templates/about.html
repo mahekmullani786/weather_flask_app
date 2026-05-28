@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — WeatherScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right,#dbeafe,#f0f9ff);
+    color: #1e293b;
+    min-height: 100vh;
+  }
+
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+
+  header {
+    background: white;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0284c7;
+  }
+
+  .logo span {
+    color: #0f172a;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 15px;
+    transition: 0.2s;
+  }
+
+  nav a:hover {
+    color: #0284c7;
+  }
+
+  /* MAIN CONTENT */
+
+  .content {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .content h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #0f172a;
+  }
+
+  .content h2 em {
+    font-style: normal;
+    color: #0284c7;
+  }
+
+  .content p {
+    color: #475569 !important;
+    line-height: 1.8;
+    margin-bottom: 30px !important;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  /* TOOL LIST */
+
+  .tool-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 18px;
+  }
+
+  .tool-list li {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+
+    background-image:
+      linear-gradient(rgba(255,255,255,0.94),
+      rgba(255,255,255,0.94)),
+      url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b');
+
+    background-size: cover;
+    background-position: center;
+
+    transition: transform 0.2s ease;
+  }
+
+  .tool-list li:hover {
+    transform: translateY(-4px);
+  }
+
+  .tool-name {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0284c7;
+    margin-bottom: 10px;
+  }
+
+  .tool-role {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* BACK BUTTON */
+
+  .back-link {
+    display: inline-block;
+    margin-top: 35px;
+    text-decoration: none;
+    color: white;
+    background: #0284c7;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  .back-link:hover {
+    background: #0369a1;
+  }
+
+  /* MOBILE */
+
+  @media(max-width:768px){
+
+    header{
+      padding:16px 20px;
+    }
+
+    .content h2{
+      font-size:32px;
+    }
+
+    .tool-list{
+      grid-template-columns:1fr;
+    }
+
+  }
+</style>
+</head>
+<body class="page">
+  <header>
+    <div class="logo">Weather<span>Scope</span></div>
+    <nav><a href="/">Home</a></nav>
+  </header>
+  <div class="content">
+    <h2>ISE-II <em>Project</em></h2>
+    <p style="color:var(--muted); margin-bottom:2rem; line-height:1.7;">
+      This Weather Prediction App is built as part of the ISE-II course project,
+      demonstrating integration of multiple tools across the full ML + API + DevOps stack.
+    </p>
+    <ul class="tool-list">
+      <li><span class="tool-name">Flask</span><span class="tool-role">Web UI &amp; routing (this page)</span></li>
+      <li><span class="tool-name">FastAPI</span><span class="tool-role">Weather data API endpoint</span></li>
+      <li><span class="tool-name">AutoML / PyCaret</span><span class="tool-role">Temperature prediction model</span></li>
+      <li><span class="tool-name">MLflow</span><span class="tool-role">Experiment tracking &amp; model registry</span></li>
+      <li><span class="tool-name">BentoML</span><span class="tool-role">Model packaging &amp; serving</span></li>
+      <li><span class="tool-name">GitHub</span><span class="tool-role">Version control &amp; source code</span></li>
+      <li><span class="tool-name">Docker</span><span class="tool-role">Containerisation &amp; deployment</span></li>
+      <li><span class="tool-name">Jenkins</span><span class="tool-role">CI/CD pipeline automation</span></li>
+    </ul>
+    <a href="/" class="back-link">&#x2190; Back to weather search</a>
+  </div>
+</body>
+</html>

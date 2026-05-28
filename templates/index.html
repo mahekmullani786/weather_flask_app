@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+    <style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right,#dbeafe,#f0f9ff);
+    min-height:100vh;
+    color:#1e293b;
+  }
+
+  header{
+    background:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .logo{
+    font-size:26px;
+    font-weight:bold;
+    color:#0284c7;
+  }
+
+  nav a{
+    text-decoration:none;
+    color:#475569;
+    font-size:15px;
+  }
+
+  .hero{
+    text-align:center;
+    padding:50px 20px 30px;
+  }
+
+  .hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+    color:#0f172a;
+  }
+
+  .hero p{
+    color:#475569;
+    margin-bottom:30px;
+  }
+
+  .search-form{
+    display:flex;
+    justify-content:center;
+    max-width:500px;
+    margin:auto;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .search-form input{
+    flex:1;
+    border:none;
+    padding:15px;
+    font-size:16px;
+    outline:none;
+  }
+
+  .search-form button{
+    border:none;
+    background:#0284c7;
+    color:white;
+    padding:0 24px;
+    cursor:pointer;
+    font-size:15px;
+  }
+
+  .search-form button:hover{
+    background:#0369a1;
+  }
+
+  .results{
+    max-width:850px;
+    margin:auto;
+    padding:30px 20px 60px;
+  }
+
+  .weather-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+    /* weather image */
+    background-image:
+      linear-gradient(rgba(255,255,255,0.92),
+      rgba(255,255,255,0.92)),
+      url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b');
+
+    background-size:cover;
+    background-position:center;
+  }
+
+  .wc-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:30px;
+  }
+
+  .wc-location{
+    font-size:32px;
+    font-weight:bold;
+  }
+
+  .wc-desc{
+    color:#0284c7;
+    margin-top:5px;
+    text-transform:capitalize;
+  }
+
+  .wc-icon-temp{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .wc-temp{
+    font-size:55px;
+    font-weight:bold;
+  }
+
+  .wc-unit{
+    font-size:24px;
+  }
+
+  .wc-feels{
+    color:#64748b;
+    font-size:14px;
+  }
+
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+  }
+
+  .stat-item{
+    background:#f8fafc;
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+  }
+
+  .stat-label{
+    color:#64748b;
+    font-size:14px;
+    margin-bottom:8px;
+  }
+
+  .stat-value{
+    font-size:24px;
+    font-weight:bold;
+    color:#0f172a;
+  }
+
+  footer{
+    text-align:center;
+    padding:20px;
+    background:white;
+    color:#64748b;
+    font-size:14px;
+    margin-top:40px;
+  }
+
+  footer a{
+    color:#0284c7;
+    text-decoration:none;
+  }
+
+  @media(max-width:768px){
+
+    .hero h1{
+      font-size:32px;
+    }
+
+    .wc-temp{
+      font-size:42px;
+    }
+
+    .search-form{
+      flex-direction:column;
+    }
+
+    .search-form button{
+      padding:14px;
+    }
+  }
+</style>
+</head>
+<body class="page">
+
+  <header>
+    <div class="logo">Weather<span>Scope</span></div>
+    <nav><a href="/about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-tag">&#x26A1; Live Weather Data</div>
+      <h1>Check the weather<br>for <em>any city</em></h1>
+      <p>Real-time weather data powered by OpenWeatherMap API, served through Flask.</p>
+
+      <div class="search-wrap">
+        <form class="search-form" method="POST" action="/">
+          <input
+            type="text"
+            name="city"
+            placeholder="Enter city name... e.g. Mumbai, London"
+            value="{{ city }}"
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit">Get Weather</button>
+        </form>
+        <p class="search-hint">// try: Mumbai &nbsp;|&nbsp; New York &nbsp;|&nbsp; Tokyo &nbsp;|&nbsp; Nagpur</p>
+      </div>
+    </section>
+
+    <section class="results">
+      {% if weather %}
+
+        {% if weather.error %}
+          <div class="error-card">
+            <span class="error-icon">&#x26A0;</span>
+            <span>{{ weather.error }}</span>
+          </div>
+
+        {% else %}
+          <div class="weather-card">
+            <div class="wc-top">
+              <div>
+                <div class="wc-location">
+                  {{ weather.city }}<span>{{ weather.country }}</span>
+                </div>
+                <div class="wc-desc">{{ weather.description }}</div>
+              </div>
+              <div class="wc-icon-temp">
+                <div class="wc-icon">
+                  <img
+                    src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                    alt="{{ weather.description }}"
+                  />
+                </div>
+                <div>
+                  <div class="wc-temp">{{ weather.temperature }}<span class="wc-unit">°C</span></div>
+                  <div class="wc-feels">Feels like {{ weather.feels_like }}°C</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item highlight">
+                <div class="stat-label">Humidity</div>
+                <div class="stat-value">{{ weather.humidity }}<span class="stat-unit">%</span></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Wind Speed</div>
+                <div class="stat-value">{{ weather.wind_speed }}<span class="stat-unit">m/s</span></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Pressure</div>
+                <div class="stat-value">{{ weather.pressure }}<span class="stat-unit">hPa</span></div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Visibility</div>
+                <div class="stat-value">{{ weather.visibility }}<span class="stat-unit">km</span></div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <span>WeatherScope &mdash; ISE-II Project</span>
+    <span>Data: <a href="https://openweathermap.org" target="_blank">OpenWeatherMap</a></span>
+  </footer>
+
+</body>
+</html>
